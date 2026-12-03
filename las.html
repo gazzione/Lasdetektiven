@@ -5,75 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Läsdetektiverna – läs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stil.css">
 <style>
-/* VOICE: varm, lugn, uppmuntrande – en läsbok för en ung läsare som behöver korta steg
-   IDEA: detektivens fallbok – text att läsa, ledtrådar som samlas i en anteckningsbok
-   PICTURE: berättelsens bild i bandet; läskortet är själva verktyget
-   COLOUR and TYPE: berättelsens egen färg, vitt, gul överstrykning; Atkinson Hyperlegible + Baloo 2
+/* VOICE: varm, lugn, uppmuntrande – en bilderbok för en ung läsare som behöver korta steg
+   IDEA: detektivens fallbok – en bild, ett stycke i taget, ledtrådar som klistermärken
+   PICTURE: kapitlets illustration överst i läskortet; frågorna är bilder man trycker på
+   COLOUR and TYPE: mossgrönt band, havrebeige botten, gul överstrykning; ABeeZee
    LAYOUT: band med titel och kapitel, läskort till vänster, detektivbok till höger, staplas på mobil */
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:20px;align-items:center}
-header svg{width:130px;height:130px}
-.back{color:#fff;font-weight:700;text-decoration:none;display:inline-flex;min-height:44px;align-items:center;opacity:.9}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:20px;align-items:center}
+.cover{width:120px;height:120px;border-radius:50%;background:#fffaf01f;padding:14px}
+.back{color:#fffaf0;text-decoration:none;display:inline-flex;min-height:44px;align-items:center;opacity:.9}
 .back:hover{opacity:1;text-decoration:underline}
 header p{margin:8px 0 16px;font-size:18px;opacity:.92}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{width:48px;height:48px;border-radius:50%;border:2px solid #ffffff88;background:transparent;color:#fff;font-weight:700;font-size:19px}
-.chip.done{background:#ffffff26}
-.chip[aria-current=true]{background:var(--hl);color:#14193a;border-color:var(--hl)}
+.chip{width:48px;height:48px;border-radius:50%;border:2px solid #fffaf088;background:transparent;color:#fffaf0;font-size:19px}
+.chip.done{background:#fffaf026}
+.chip[aria-current=true]{background:var(--hl);color:#22302a;border-color:var(--hl)}
 .chip:disabled{opacity:.4;cursor:default}
 main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:start}
-.kap{color:var(--soft);font-weight:700;margin:0}
+.kap{color:var(--soft);margin:0}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .status{font-size:14px;color:var(--soft);margin:-6px 0 12px;min-height:1em}
-.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,28px)}
+.scene{margin:0 0 20px;border-radius:16px;overflow:hidden;aspect-ratio:400/220;background:#ece3cf}
+.scene svg,.hitq svg{display:block;width:100%;height:100%}
 .text{font-size:var(--fs);line-height:1.75;max-width:30em}
 .text p{margin:0 0 .7em;transition:opacity .3s}
 .text p.fade{opacity:.35}.text p.hide{display:none}
 .s{cursor:pointer;border-radius:6px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.s:hover{background:light-dark(#eef2ff,#22306a)}
-.s.now{background:light-dark(#cfe0ff,#2f4aa8)}
-.s.hint{background:var(--hl);color:#14193a}
+.s:hover{background:var(--note)}
+.s.now{background:light-dark(#d7e6d2,#2f5d47)}
+.s.hint{background:var(--hl);color:#22302a}
 p.fade:has(.hint){opacity:1}
 #next{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .qs{margin-top:20px}
-.qdone{padding:8px 0;color:var(--soft);font-size:16px}
+.qdone{padding:6px 0;color:var(--soft);font-size:16px}
 .qdone b{color:var(--ok)}
 .qcard{margin-top:10px;border-top:2px dashed var(--line);padding-top:18px}
-.qtype{display:inline-block;font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--note)}
-.qtype.tank{background:#ffd84a55}.qtype.detektiv{background:var(--hl);color:#14193a}
-.qrow{display:flex;gap:10px;align-items:flex-start;margin:10px 0 12px}
+.qtype{display:inline-block;font-size:14px;padding:3px 12px;border-radius:99px;background:var(--note)}
+.qtype.tank{background:#f2d27a66}.qtype.detektiv{background:var(--hl);color:#22302a}.qtype.hitta,.qtype.ordna{background:var(--sage);color:#22302a}
+.qrow{display:flex;gap:10px;align-items:flex-start;margin:10px 0 14px}
 .qrow h3{font-size:calc(var(--fs) - 1px);line-height:1.35;margin:0;flex:1}
 .spk{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center}
 .spk svg{width:20px;height:20px}
 .opts{display:grid;gap:10px}
-.opt{text-align:left;min-height:56px;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:calc(var(--fs) - 3px);font-weight:700}
-.opt:hover:not(:disabled){border-color:var(--band)}
-.opt.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through;cursor:default}
-.opt.right{border-color:var(--ok);background:light-dark(#e3f6ec,#123a2a);color:var(--ok)}
-.fb{min-height:1.5em;font-weight:700;margin:12px 0 0;font-size:18px}
+.opts.pics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{position:relative;text-align:left;min-height:56px;padding:12px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:calc(var(--fs) - 3px);transition:transform .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--band);transform:translateY(-2px)}
+.opt.pic{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;text-align:center;font-size:calc(var(--fs) - 5px)}
+.opt .im{display:block;width:100%;max-width:120px;aspect-ratio:1;background:var(--pic);border-radius:12px;padding:8px}
+.opt .im svg{width:100%;height:100%;display:block}
+.opt.wrong{border-color:var(--bad);color:var(--bad);cursor:default;opacity:.6}
+.opt.wrong:not(.pic){text-decoration:line-through}
+.opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.num{position:absolute;top:-10px;left:-10px;width:36px;height:36px;border-radius:50%;background:var(--band);color:#fffaf0;display:grid;place-items:center;font-size:19px;animation:pop .25s ease-out}
+.hitq{border-radius:16px;overflow:hidden;aspect-ratio:400/220;border:2px solid var(--line)}
+.hitq [data-hit]{cursor:pointer;transition:filter .15s}
+.hitq [data-hit]:focus:not(:focus-visible){outline:none}
+.hitq [data-hit]:hover{filter:brightness(1.08) drop-shadow(0 0 4px #fffaf0)}
+.hitq [data-hit].found{filter:drop-shadow(0 0 6px #f2d27a) drop-shadow(0 0 3px #f2d27a)}
+.hitq.miss{animation:shake .35s}
+.fb{min-height:1.5em;margin:12px 0 0;font-size:18px}
 .fb.bad{color:var(--bad)}.fb.ok{color:var(--ok)}
-.clue{margin:18px 0;background:var(--hl);color:#14193a;border-radius:16px;padding:18px 20px;animation:pop .35s ease-out}
-.clue h3{font:800 24px/1.1 "Baloo 2",sans-serif;margin:0 0 6px}
-.clue p{margin:0;font-size:20px}
-.win{text-align:center}.win svg{width:110px;height:110px}
-@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.clue{margin:18px 0;background:var(--hl);color:#22302a;border-radius:18px;padding:16px 20px;display:flex;gap:16px;align-items:center;animation:pop .35s ease-out}
+.clue .im{flex:none;width:88px;height:88px;border-radius:50%;background:#fbf8f1;padding:10px}
+.clue h3{font-size:24px;line-height:1.1;margin:0 0 4px}
+.clue p{margin:0;font-size:19px}
+.win{flex-direction:column;text-align:center}.win .im{width:110px;height:110px;background:transparent}
 aside{position:sticky;top:16px}
-.book{background:var(--note);border-radius:20px;padding:20px;border:2px solid var(--line)}
+.book{background:var(--note);border-radius:22px;padding:20px;border:2px solid var(--line)}
 .book h2{font-size:26px;margin:0 0 4px}
-.book>p{margin:0 0 12px;color:var(--soft);font-size:15px}
-.book ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.book li{background:var(--card);border-radius:12px;padding:10px 12px;border:2px solid var(--line);font-size:17px;display:flex;gap:10px}
-.book li.lock{color:var(--soft);border-style:dashed}
-.book li b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-size:14px}
-.book li.lock b{background:var(--line);color:var(--soft)}
+.book>p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.stk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;font-size:14px;line-height:1.3}
+.st .im{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;background:var(--pic);padding:8px;transform:rotate(-4deg)}
+.st:nth-child(2n) .im{transform:rotate(5deg)}
+.st .im svg{width:100%;height:100%}
+.st.lock{border-style:dashed;color:var(--soft)}
+.st.lock .im{background:transparent;border:2px dashed var(--line);font-size:28px;color:var(--soft)}
+.st.new{animation:stick .7s ease-out}
 aside details{margin-top:16px}
 table{border-collapse:collapse;width:100%;margin:6px 0 10px}
-td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
 td.n,th.n{text-align:right;white-space:nowrap}
-@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}}
-@media(max-width:600px){header .wrap{grid-template-columns:minmax(0,1fr)}header svg{display:none}:root{--fs:22px}}
+.pt{position:fixed;width:12px;height:12px;border-radius:3px;pointer-events:none;z-index:9;animation:fly .8s ease-out forwards}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
+@keyframes stick{0%{transform:scale(1.6) rotate(-12deg);opacity:0}60%{transform:scale(.95) rotate(3deg);opacity:1}100%{transform:none}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}.stk{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+@media(max-width:600px){header .wrap{grid-template-columns:minmax(0,1fr)}.cover{display:none}:root{--fs:22px}.opts.pics{gap:8px}.opt.pic{padding:6px}}
 </style>
 </head>
 <body>
@@ -85,7 +107,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
       <p id="sub"></p>
       <nav class="chips" id="chips" aria-label="Kapitel"></nav>
     </div>
-    <div id="pic"></div>
+    <div class="cover" id="pic"></div>
   </div>
 </header>
 
@@ -93,7 +115,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <section aria-live="polite">
     <p class="kap" id="kap"></p>
     <h2 id="title"></h2>
-    <div class="tools" id="tools">
+    <div class="tools">
       <button class="tb" id="play"></button>
       <button class="tb" id="rate"></button>
       <button class="tb" id="focus">Ett stycke i taget</button>
@@ -102,16 +124,17 @@ td.n,th.n{text-align:right;white-space:nowrap}
     </div>
     <p class="status" id="status"></p>
     <div class="card">
+      <figure class="scene" id="scene"></figure>
       <div class="text" id="text"></div>
       <div id="next"></div>
       <div class="qs" id="qs"></div>
     </div>
   </section>
   <aside id="aside">
-    <div class="book">
+    <div class="book" id="book">
       <h2>Detektivboken</h2>
       <p id="bookInfo"></p>
-      <ol id="clues"></ol>
+      <div class="stk" id="clues"></div>
     </div>
     <details>
       <summary>För läraren</summary>
@@ -123,19 +146,23 @@ td.n,th.n{text-align:right;white-space:nowrap}
 </div></main>
 
 <script src="gemensam.js"></script>
+<script src="bilder.js"></script>
 <script>
 {
 const ID = decodeURIComponent(location.hash.slice(1));
-const TYPES = { text: "Svaret står i texten", tank: "Tänk som en detektiv", detektiv: "Detektivfråga" };
+const TYPES = { text: "Svaret står i texten", tank: "Tänk som en detektiv", detektiv: "Detektivfråga", hitta: "Hitta i bilden", ordna: "Ordna händelserna" };
 const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
 const ICON_STOP = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
 const ICON_SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const PRAISE = ["Rätt! Bra läst.", "Ja, precis!", "Snyggt, detektiv!", "Toppen!"];
 const $ = id => document.getElementById(id);
-let B, CH, st, t0 = Date.now(), playing = false;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let B, CH, st, t0 = Date.now(), playing = false, busy = false, nyttMarke = -1, ord = [];
 
 const fresh = () => ({ v: 1, cur: 0, open: 0, read: {}, done: {}, err: {}, time: {}, para: {}, focus: true, slow: true, fs: 24 });
 const save = () => LD.set(ID, st);
 const isDone = c => (st.done[c] || 0) >= CH[c].fragor.length;
+const optText = s => typeof s === "object" ? s.text : s;
 function addTime() { const c = st.cur; if (!isDone(c)) st.time[c] = (st.time[c] || 0) + (Date.now() - t0); t0 = Date.now(); }
 
 /* ---- uppläsning ---- */
@@ -161,8 +188,21 @@ function readVisible() {
   els.forEach((el, i) => say(el.textContent, () => mark(el), i === els.length - 1 ? () => { mark(null); playing = false; playBtn(); } : null));
 }
 
+/* ---- liten konfettiregn vid rätt svar ---- */
+function burst(el) {
+  if (reduce || !el) return;
+  const r = el.getBoundingClientRect(), cols = ["#f2d27a", "#a9c2a4", "#2f5d47", "#ec8a3c", "#7fa7c9"];
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement("span"), a = Math.PI * 2 * i / 14, d = 50 + Math.random() * 50;
+    p.className = "pt"; p.style.left = (r.left + r.width / 2) + "px"; p.style.top = (r.top + r.height / 2) + "px";
+    p.style.background = cols[i % cols.length]; p.style.setProperty("--dx", Math.cos(a) * d + "px"); p.style.setProperty("--dy", Math.sin(a) * d + "px");
+    document.body.appendChild(p); setTimeout(() => p.remove(), 850);
+  }
+}
+
 /* ---- rendering ---- */
 function render() {
+  busy = false; ord = [];
   const c = st.cur, ch = CH[c];
   document.documentElement.style.setProperty("--fs", st.fs + "px");
   $("chips").innerHTML = CH.map((x, i) => `<button class="chip${isDone(i) ? " done" : ""}" data-c="${i}" aria-current="${i === c}" ${i > st.open ? "disabled" : ""} title="Kapitel ${i + 1}: ${i > st.open ? "låst" : x.titel}">${i + 1}</button>`).join("");
@@ -172,6 +212,10 @@ function render() {
   $("rate").textContent = "Tempo: " + (st.slow ? "lugnt" : "normalt");
   playBtn();
   const read = !!st.read[c], pi = st.focus && !read ? (st.para[c] || 0) : ch.stycken.length - 1;
+  const cq = read ? ch.fragor[st.done[c] || 0] : null;
+  const hideScene = !ch.scen || (cq && cq.typ === "hitta" && cq.scen === ch.scen);
+  $("scene").style.display = hideScene ? "none" : "";
+  $("scene").innerHTML = hideScene ? "" : LD.scen(ch.scen, ch.scenText);
   let k = 0;
   $("text").innerHTML = ch.stycken.map((para, j) => {
     const cls = st.focus && !read ? (j > pi ? "hide" : j < pi ? "fade" : "") : "";
@@ -181,33 +225,52 @@ function render() {
     ? `<button class="go" id="more">Nästa stycke →</button><span class="small">Stycke ${pi + 1} av ${ch.stycken.length}</span>`
     : `<button class="go" id="readDone">Jag har läst klart</button>`;
   $("qs").innerHTML = read ? qHTML(c) : "";
-  renderBook(); renderStats();
+  document.querySelectorAll(".hitq [data-hit]").forEach(g => { g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); });
+  renderBook(); renderStats(); nyttMarke = -1;
+}
+function doneText(q) {
+  if (q.typ === "hitta") return "Rätt ställe";
+  if (q.typ === "ordna") return q.ordna.map(o => o.text).join(" → ");
+  return optText(q.svar[q.ratt]);
 }
 function qHTML(c) {
   const ch = CH[c], n = st.done[c] || 0;
-  let h = ch.fragor.slice(0, n).map(q => `<div class="qdone">✓ ${q.fraga} <b>${q.svar[q.ratt]}</b></div>`).join("");
+  let h = ch.fragor.slice(0, n).map(q => `<div class="qdone">✓ ${q.fraga} <b>${doneText(q)}</b></div>`).join("");
   if (n < ch.fragor.length) {
     const q = ch.fragor[n];
     h += `<div class="qcard"><span class="qtype ${q.typ}">${TYPES[q.typ] || TYPES.text}</span>
-      <div class="qrow"><h3>${q.fraga}</h3><button class="spk" id="sayq" aria-label="Läs upp frågan">${ICON_SPK}</button></div>
-      <div class="opts">${q.svar.map((o, i) => `<button class="opt" data-o="${i}">${o}</button>`).join("")}</div>
-      <p class="fb" id="fb"></p></div>`;
+      <div class="qrow"><h3>${q.fraga}</h3><button class="spk" id="sayq" aria-label="Läs upp frågan">${ICON_SPK}</button></div>`;
+    if (q.typ === "hitta") {
+      h += `<div class="hitq" id="hitq">${LD.scen(q.scen, q.fraga)}</div>`;
+    } else if (q.typ === "ordna") {
+      const perm = q.ordna.map((_, i) => i).sort((a, b) => ((a * 7 + 3) % 5) - ((b * 7 + 3) % 5));
+      h += `<div class="opts pics">${perm.map(i => `<button class="opt pic" data-k="${i}"><span class="im">${LD.bild(q.ordna[i].bild)}</span><span>${q.ordna[i].text}</span></button>`).join("")}</div>`;
+    } else {
+      const pics = q.svar.some(s => typeof s === "object" && s.bild);
+      h += `<div class="opts${pics ? " pics" : ""}">` + q.svar.map((s, i) => {
+        const o = typeof s === "object" ? s : { text: s };
+        return `<button class="opt${pics ? " pic" : ""}" data-o="${i}">${o.bild ? `<span class="im">${LD.bild(o.bild)}</span>` : ""}<span>${o.text}</span></button>`;
+      }).join("") + "</div>";
+    }
+    h += `<p class="fb" id="fb"></p></div>`;
   } else if (c < CH.length - 1) {
-    h += (ch.ledtrad ? `<div class="clue"><h3>Ny ledtråd!</h3><p>${ch.ledtrad}</p></div>` : `<div class="clue"><h3>Kapitlet är klart!</h3></div>`)
+    h += (ch.ledtrad
+      ? `<div class="clue">${ch.ledtradBild ? `<div class="im">${LD.bild(ch.ledtradBild)}</div>` : ""}<div><h3>Nytt klistermärke!</h3><p>${ch.ledtrad}</p></div></div>`
+      : `<div class="clue"><h3>Kapitlet är klart!</h3></div>`)
       + `<button class="go" id="nextCh">Till kapitel ${c + 2} →</button>`;
   } else {
     const s = B.slut || {};
-    h += `<div class="clue win">${LD.icon("stjarna")}<h3>${s.rubrik || "Fallet är löst!"}</h3>${s.text ? `<p>${s.text}</p>` : ""}</div>
+    h += `<div class="clue win"><div class="im">${LD.bild("stjarna")}</div><h3>${s.rubrik || "Fallet är löst!"}</h3>${s.text ? `<p>${s.text}</p>` : ""}</div>
       <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="go" href="index.html">Välj ett nytt fall</a><button class="go alt" id="again">Läs igen</button></div>`;
   }
   return h;
 }
 function renderBook() {
   const withClue = CH.map((x, i) => [x, i]).filter(([x]) => x.ledtrad);
-  $("aside").querySelector(".book").style.display = withClue.length ? "" : "none";
+  $("book").style.display = withClue.length ? "" : "none";
   $("clues").innerHTML = withClue.map(([x, i]) => isDone(i)
-    ? `<li><b>${i + 1}</b><span>${x.ledtrad}</span></li>`
-    : `<li class="lock"><b>${i + 1}</b><span>Ledtråd från kapitel ${i + 1} är inte hittad än</span></li>`).join("");
+    ? `<div class="st${i === nyttMarke ? " new" : ""}"><span class="im">${LD.bild(x.ledtradBild)}</span>${x.ledtrad}</div>`
+    : `<div class="st lock"><span class="im">?</span>Kapitel ${i + 1}</div>`).join("");
 }
 function renderStats() {
   $("stats").innerHTML = CH.map((x, i) => {
@@ -218,13 +281,39 @@ function renderStats() {
 }
 function go(c) { stop(); addTime(); st.cur = c; save(); render(); window.scrollTo({ top: document.querySelector("main").offsetTop - 8, behavior: "smooth" }); }
 
+/* ---- svar ---- */
+function correct(el) {
+  const c = st.cur, n = st.done[c] || 0, fb = $("fb");
+  busy = true; burst(el);
+  fb.className = "fb ok"; fb.textContent = PRAISE[n % PRAISE.length];
+  st.done[c] = n + 1;
+  if (isDone(c)) { addTime(); if (c === st.open && c < CH.length - 1) st.open = c + 1; if (CH[c].ledtrad) nyttMarke = c; }
+  save(); setTimeout(render, 1100);
+}
+function wrong(q, msg) {
+  const c = st.cur, fb = $("fb");
+  st.err[c] = (st.err[c] || 0) + 1; save(); renderStats();
+  fb.className = "fb bad";
+  const tips = q.tips || [];
+  tips.forEach(x => document.querySelector(`.s[data-i="${x}"]`)?.classList.add("hint"));
+  fb.textContent = msg || ("Inte riktigt. " + (q.tipsText || (tips.length ? "Läs den gula meningen igen!" : "Läs texten en gång till.")));
+}
+
 /* ---- händelser ---- */
 document.addEventListener("click", e => {
   if (!CH) return;
+  const c = st.cur, ch = CH[c];
+  const hitq = e.target.closest("#hitq");
+  if (hitq) {
+    if (busy) return;
+    const q = ch.fragor[st.done[c] || 0], g = e.target.closest("[data-hit]");
+    if (g && g.dataset.hit === q.ratt) { g.classList.add("found"); correct(g); }
+    else { hitq.classList.remove("miss"); void hitq.offsetWidth; hitq.classList.add("miss"); wrong(q, "Inte där. " + (q.tipsText || "Titta noga i bilden.")); }
+    return;
+  }
   const b = e.target.closest("button,.s"); if (!b) return;
   if (b.classList.contains("s")) { stop(); mark(b); say(b.textContent, null, () => mark(null)); return; }
   if (b.dataset.c !== undefined) { go(+b.dataset.c); return; }
-  const c = st.cur, ch = CH[c];
   switch (b.id) {
     case "play": playing ? stop() : readVisible(); return;
     case "rate": st.slow = !st.slow; save(); render(); return;
@@ -234,7 +323,10 @@ document.addEventListener("click", e => {
     case "more": stop(); st.para[c] = (st.para[c] || 0) + 1; save(); render();
       document.querySelector(".text p:not(.hide):not(.fade)")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); return;
     case "readDone": stop(); st.read[c] = true; save(); render(); $("qs").scrollIntoView({ block: "nearest", behavior: "smooth" }); return;
-    case "sayq": stop(); say(ch.fragor[st.done[c] || 0].fraga); return;
+    case "sayq": {
+      stop(); const q = ch.fragor[st.done[c] || 0];
+      say(q.fraga + (q.svar ? ". " + q.svar.map(optText).join(", eller ") + "?" : "")); return;
+    }
     case "nextCh": go(c + 1); return;
     case "again": { stop(); const keep = { focus: st.focus, slow: st.slow, fs: st.fs, err: st.err, time: st.time };
       st = Object.assign(fresh(), keep, { open: CH.length - 1 }); save(); t0 = Date.now(); render(); window.scrollTo({ top: 0 }); return; }
@@ -243,25 +335,27 @@ document.addEventListener("click", e => {
       else { b.dataset.sure = "1"; b.textContent = "Säker? Klicka igen för att radera"; }
       return;
   }
-  if (b.dataset.o !== undefined && !b.disabled) {
-    const n = st.done[c] || 0, q = ch.fragor[n], i = +b.dataset.o, fb = $("fb");
-    if (i === q.ratt) {
-      b.classList.add("right"); document.querySelectorAll(".opt").forEach(o => o.disabled = true);
-      fb.className = "fb ok"; fb.textContent = ["Rätt! Bra läst.", "Ja, precis!", "Snyggt, detektiv!"][n % 3];
-      st.done[c] = n + 1;
-      if (isDone(c)) { addTime(); if (c === st.open && c < CH.length - 1) st.open = c + 1; }
-      save(); setTimeout(render, 900);
-    } else {
-      b.classList.add("wrong"); b.disabled = true; st.err[c] = (st.err[c] || 0) + 1; save(); renderStats();
-      fb.className = "fb bad";
-      const tips = q.tips || [];
-      if (tips.length) {
-        fb.textContent = "Inte riktigt. Läs den gula meningen igen!";
-        tips.forEach(x => document.querySelector(`.s[data-i="${x}"]`)?.classList.add("hint"));
-        document.querySelector(".s.hint")?.scrollIntoView({ block: "center", behavior: "smooth" });
-      } else fb.textContent = "Inte riktigt. " + (q.tipsText || "Läs texten en gång till.");
+  if (busy || b.disabled) return;
+  const q = ch.fragor[st.done[c] || 0];
+  if (b.dataset.o !== undefined) {
+    if (+b.dataset.o === q.ratt) { b.classList.add("right"); document.querySelectorAll(".opt").forEach(o => o.disabled = true); correct(b); }
+    else { b.classList.add("wrong"); b.disabled = true; wrong(q); document.querySelector(".s.hint")?.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  }
+  if (b.dataset.k !== undefined) {
+    const k = +b.dataset.k; if (ord.includes(k)) return;
+    ord.push(k); b.insertAdjacentHTML("beforeend", `<span class="num">${ord.length}</span>`);
+    if (ord.length === q.ordna.length) {
+      if (ord.every((v, i) => v === i)) { document.querySelectorAll(".opt").forEach(o => { o.classList.add("right"); o.disabled = true; }); correct(b.parentElement); }
+      else {
+        busy = true; wrong(q, "Inte riktigt. " + (q.tipsText || "Försök igen!"));
+        setTimeout(() => { ord = []; busy = false; document.querySelectorAll(".num").forEach(x => x.remove()); }, 1200);
+      }
     }
   }
+});
+document.addEventListener("keydown", e => {
+  const g = e.target.closest && e.target.closest(".hitq [data-hit]");
+  if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
 });
 document.addEventListener("visibilitychange", () => { if (!CH) return; if (document.hidden) { addTime(); save(); } else t0 = Date.now(); });
 document.querySelector("aside details").addEventListener("toggle", () => CH && renderStats());
@@ -278,11 +372,10 @@ function start() {
   }
   CH = B.kapitel;
   document.title = B.titel + " – Läsdetektiverna";
-  document.documentElement.style.setProperty("--band", B.farg || "#2448c9");
   $("h1").textContent = B.titel;
   $("sub").textContent = B.undertitel || "";
-  $("pic").innerHTML = LD.icon(B.bild);
-  $("bookInfo").textContent = (B.ledtradInfo || "Här samlar du ledtrådar.");
+  $("pic").innerHTML = LD.bild(B.omslag || "lupp");
+  $("bookInfo").textContent = B.ledtradInfo || "Här samlar du klistermärken med ledtrådar.";
   st = LD.get(ID);
   if (!st || st.v !== 1) st = fresh();
   if (st.cur >= CH.length) st.cur = 0;
