@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Läsdetektiverna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+<style>
+/* VOICE: lugn och inbjudande – en bokhylla med deckare för små läsare
+   IDEA: detektivbyråns ärendevägg – varje fall är ett kort med egen färg
+   PICTURE: förstoringsglas över tassspår i bandet; korten själva är innehållet
+   COLOUR and TYPE: blått band, vita kort med färgad topp, gul accent; Atkinson Hyperlegible + Baloo 2
+   LAYOUT: band med titel, filter, rutnät med fall, lärarinfo längst ner */
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:20px;align-items:center}
+header p{margin:10px 0 0;font-size:19px;opacity:.92;max-width:34em}
+header svg{width:100%;height:auto;max-height:170px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.fall{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;transition:transform .15s,border-color .15s}
+.fall:hover{transform:translateY(-3px);border-color:var(--c)}
+.top{background:var(--c);height:130px;display:grid;place-items:center}
+.top svg{width:96px;height:96px}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font:800 26px/1.1 "Baloo 2",sans-serif;margin:0}
+.body p{margin:0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.prog{margin-top:auto;padding-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--note);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px}
+.prog span{font-size:15px;font-weight:700;display:block;margin-top:6px}
+.kommer{border:2px dashed var(--line);border-radius:20px;display:grid;place-items:center;text-align:center;padding:30px;color:var(--soft);min-height:200px}
+.teach{margin-top:36px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:6px 20px}
+.teach ol{padding-left:1.3em}.teach li{margin-bottom:6px}
+@media(max-width:600px){header .wrap{grid-template-columns:minmax(0,1fr)}header svg{max-height:110px;order:-1}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Läsdetektiverna</h1>
+      <p>Korta deckare att läsa och lösa. Läs ett stycke i taget, svara på frågorna och samla ledtrådar.</p>
+    </div>
+    <svg viewBox="0 0 300 170" aria-hidden="true">
+      <defs><g id="paw"><ellipse cx="0" cy="4" rx="7" ry="6"/><circle cx="-7" cy="-5" r="2.8"/><circle cx="-2.5" cy="-9" r="2.8"/><circle cx="2.5" cy="-9" r="2.8"/><circle cx="7" cy="-5" r="2.8"/></g></defs>
+      <path d="M0 158 H300" stroke="#ffffff40" stroke-width="3"/>
+      <g fill="#ffffff70"><use href="#paw" transform="translate(24 146) rotate(70) scale(.8)"/><use href="#paw" transform="translate(56 128) rotate(60) scale(.8)"/><use href="#paw" transform="translate(86 138) rotate(70) scale(.8)"/><use href="#paw" transform="translate(118 118) rotate(60) scale(.8)"/></g>
+      <rect x="226" y="108" width="18" height="56" rx="9" fill="#ffd84a" transform="rotate(-40 235 136)"/>
+      <circle cx="194" cy="80" r="56" fill="#ffffff22" stroke="#fff" stroke-width="11"/>
+      <use href="#paw" fill="#fff" transform="translate(197 88) rotate(65) scale(2.2)"/>
+    </svg>
+  </div>
+</header>
+
+<main class="band"><div class="wrap">
+  <nav class="filters" id="filters" aria-label="Filtrera på nivå"></nav>
+  <div class="grid" id="grid"><p class="small">Laddar fall …</p></div>
+
+  <details class="teach">
+    <summary>För läraren: så lägger du till en ny berättelse</summary>
+    <ol>
+      <li>Kopiera <code>berattelser/_mall.js</code> och döp om kopian, till exempel <code>kakburken.js</code>.</li>
+      <li>Ändra namnet <code>"mall"</code> överst i filen till <code>"kakburken"</code>.</li>
+      <li>Skriv in titel, kapitel, frågor och ledtrådar. Instruktioner finns i mallen.</li>
+      <li>Lägg till <code>"kakburken"</code> i <code>berattelser/lista.js</code>.</li>
+      <li>Ladda upp till GitHub. Netlify publicerar automatiskt och fallet syns här.</li>
+    </ol>
+    <p class="small">Elevernas framsteg sparas bara i webbläsaren på den enhet de använder. I varje fall finns en lärarruta med tid och antal fel per kapitel.</p>
+  </details>
+</div></main>
+
+<script src="gemensam.js"></script>
+<script src="berattelser/lista.js"></script>
+<script>
+{
+  const ids = (window.LISTA || []).filter(Boolean);
+  let filter = "Alla";
+
+  function progress(id, b) {
+    const st = LD.get(id), n = b.kapitel.length;
+    if (!st || !st.done) return { klara: 0, n, text: "Inte påbörjad" };
+    const klara = b.kapitel.filter((k, i) => (st.done[i] || 0) >= k.fragor.length).length;
+    if (klara >= n) return { klara, n, text: "Löst! ★" };
+    return { klara, n, text: klara ? `${klara} av ${n} kapitel klara` : "Påbörjad" };
+  }
+
+  function render() {
+    const B = window.BERATTELSER || {};
+    const list = ids.filter(id => B[id]).map(id => [id, B[id]]);
+    const nivaer = ["Alla", ...new Set(list.map(([, b]) => b.niva).filter(Boolean))];
+    document.getElementById("filters").innerHTML = nivaer.length > 2
+      ? nivaer.map(n => `<button class="tb${n === filter ? " on" : ""}" data-f="${n}">${n}</button>`).join("") : "";
+    const shown = list.filter(([, b]) => filter === "Alla" || b.niva === filter);
+    document.getElementById("grid").innerHTML = shown.map(([id, b]) => {
+      const p = progress(id, b);
+      return `<a class="fall" href="las.html#${id}" style="--c:${b.farg || "#2448c9"}">
+        <div class="top">${LD.icon(b.bild)}</div>
+        <div class="body">
+          <h3>${b.titel}</h3>
+          <p>${b.undertitel || ""}</p>
+          <div class="tags">${b.niva ? `<span class="tag">${b.niva}</span>` : ""}${b.arskurs ? `<span class="tag">${b.arskurs}</span>` : ""}<span class="tag">${b.kapitel.length} kapitel</span></div>
+          <div class="prog"><div class="bar"><i style="width:${Math.round(p.klara / p.n * 100)}%"></i></div><span>${p.text}</span></div>
+        </div></a>`;
+    }).join("") + `<div class="kommer"><div><b>Fler fall är på väg</b><br>Nya berättelser dyker upp här.</div></div>`;
+    if (!list.length) document.getElementById("grid").innerHTML = `<p>Inga berättelser hittades. Kontrollera <code>berattelser/lista.js</code>.</p>`;
+  }
+
+  document.getElementById("filters").addEventListener("click", e => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    filter = b.dataset.f; render();
+  });
+  window.addEventListener("pageshow", () => { if (window.BERATTELSER) render(); });
+  LD.load(ids, render);
+}
+</script>
+</body>
+</html>
